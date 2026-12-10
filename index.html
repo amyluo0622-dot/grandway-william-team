@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>国枫律师事务所 · 刘亚玮、施忞旻律师团队</title>
+<meta name="description" content="国枫律师事务所刘亚玮、施忞旻律师团队。专注私募股权、跨境并购、数据合规、Web3、ESG与企业出海。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231a1a1a'/><text x='50' y='68' font-size='48' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>W</text></svg>">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root {
+    --bg: #F5F5F4; --bg-white: #FFFFFF; --ink: #1A1A1A;
+    --ink-secondary: #555555; --ink-tertiary: #888888; --line: #E5E5E3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', 'Noto Sans SC', -apple-system, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.7; font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--ink); text-decoration: none; transition: opacity .2s; }
+  a:hover { opacity: 0.6; }
+
+  /* ===== 导航 ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(245,245,244,0.85); backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px); border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1200px; margin: 0 auto; padding: 0 40px;
+    height: 64px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .nav-logo .mark { width: 32px; height: 32px; }
+  .nav-logo .mark img { width: 100%; height: 100%; object-fit: contain; }
+  .nav-logo .text { line-height: 1.3; font-weight: 700; font-size: 15px; letter-spacing: -0.3px; }
+  .nav-logo .text .sub { font-size: 11px; color: var(--ink-tertiary); font-weight: 400; }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { font-size: 14px; color: var(--ink-secondary); font-weight: 400; cursor: pointer; }
+  .nav-links a.active { color: var(--ink); font-weight: 600; }
+  .nav-cta {
+    background: var(--ink); color: #fff; padding: 8px 20px;
+    border-radius: 999px; font-size: 14px; font-weight: 500; cursor: pointer;
+  }
+
+  /* ===== 视图通用 ===== */
+  .view { display: none; padding-top: 64px; min-height: 100vh; }
+  .view.active { display: block; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 40px; }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative; padding: 140px 0 120px; overflow: hidden;
+    background: url('assets/owl-hero-bg.png') center / cover no-repeat;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(20,25,35,0.85) 0%, rgba(20,25,35,0.5) 50%, rgba(20,25,35,0.2) 100%);
+  }
+  .hero-content { position: relative; max-width: 640px; }
+  .hero h1 { font-size: 44px; font-weight: 700; line-height: 1.25; letter-spacing: -1px; margin-bottom: 24px; color: #fff; }
+  .hero h1 em { font-style: normal; color: rgba(255,255,255,0.6); }
+  .hero p { font-size: 17px; color: rgba(255,255,255,0.75); line-height: 1.8; margin-bottom: 36px; font-weight: 300; }
+  .hero-btn {
+    display: inline-flex; align-items: center; gap: 8px; background: #fff;
+    color: #1A1A1A; padding: 14px 28px; border-radius: 999px; font-size: 15px; font-weight: 500; cursor: pointer;
+  }
+
+  /* ===== 区块标题 ===== */
+  .section { padding: 60px 0; }
+  .section-title { font-size: 32px; font-weight: 700; letter-spacing: -0.5px; margin-bottom: 12px; }
+  .section-sub { font-size: 16px; color: var(--ink-secondary); margin-bottom: 40px; font-weight: 300; }
+  
+  /* 主要客户 - 跑马灯 */
+  .clients-marquee { overflow: hidden; margin-top: 24px; mask-image: linear-gradient(to right, transparent, black 5%, black 95%, transparent); }
+  .marquee-row { display: flex; gap: 16px; margin-bottom: 16px; width: max-content; animation: marquee 30s linear infinite; }
+  .marquee-row.reverse { animation-direction: reverse; animation-duration: 35s; }
+  .marquee-row.slow { animation-duration: 40s; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  .client-card {
+    background: #FAFAFA; border: 1px solid var(--line); border-radius: 12px;
+    padding: 20px 28px; text-align: center; font-size: 14px; font-weight: 500;
+    color: var(--ink-secondary); display: flex; align-items: center; justify-content: center;
+    min-width: 160px; min-height: 56px; flex-shrink: 0;
+  }
+
+  /* ===== 业务领域卡片 ===== */
+  .practice-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+  }
+  .practice-card { background: var(--bg-white); padding: 36px 28px; transition: background .2s; }
+  .practice-card:hover { background: #FAFAF9; }
+  .practice-icon { width: 36px; height: 36px; margin-bottom: 20px; color: var(--ink); }
+  .practice-icon svg { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+  .practice-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 10px; }
+  .practice-card p { font-size: 13px; color: var(--ink-secondary); line-height: 1.8; font-weight: 300; }
+
+  /* ===== 文章列表（通用） ===== */
+  .article-list { background: var(--bg-white); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .article-item {
+    display: grid; grid-template-columns: 100px 1fr auto; gap: 24px; padding: 22px 32px;
+    align-items: baseline; border-bottom: 1px solid var(--line); cursor: pointer; transition: background .15s;
+  }
+  .article-item:last-child { border-bottom: none; }
+  .article-item:hover { background: #FAFAF9; }
+  .article-date { font-size: 13px; color: var(--ink-tertiary); }
+  .article-title { font-size: 15px; font-weight: 500; }
+  .article-tag { font-size: 12px; color: var(--ink-secondary); background: var(--bg); padding: 4px 12px; border-radius: 999px; }
+
+  /* ===== 文章详情 ===== */
+  .article-detail { max-width: 800px; margin: 0 auto; padding: 80px 0; }
+  .article-detail .back { font-size: 14px; color: var(--ink-secondary); margin-bottom: 40px; cursor: pointer; display: inline-block; }
+  .article-detail h1 { font-size: 32px; font-weight: 700; line-height: 1.4; letter-spacing: -0.5px; margin-bottom: 16px; }
+  .article-detail .meta { font-size: 14px; color: var(--ink-tertiary); margin-bottom: 40px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+  .article-detail .content p { font-size: 16px; line-height: 2; margin-bottom: 20px; color: var(--ink); font-weight: 300; }
+  .article-detail .content strong { font-weight: 600; }
+  .article-detail .source {
+    margin-top: 40px; padding: 24px; background: var(--bg-white); border: 1px solid var(--line); border-radius: 12px;
+    font-size: 14px; color: var(--ink-secondary);
+  }
+
+  /* ===== 团队成员 ===== */
+  .member-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .member-card { background: var(--bg-white); border: 1px solid var(--line); border-radius: 12px; padding: 32px; }
+  .member-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+  .member-avatar {
+    width: 56px; height: 56px; border-radius: 50%; flex-shrink: 0; overflow: hidden;
+    border: 2px solid var(--line);
+  }
+  .member-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .member-name-en { font-size: 12px; color: var(--ink-tertiary); font-weight: 400; margin-top: 2px; }
+  .member-email { font-size: 12px; color: var(--ink-tertiary); margin-top: 4px; }
+  .member-card h3 { font-size: 18px; font-weight: 600; }
+  .member-card .title { font-size: 13px; color: var(--ink-tertiary); }
+  .member-card .section-label { 
+    font-size: 13px; font-weight: 700; color: var(--ink); letter-spacing: 0.5px; 
+    margin-top: 20px; margin-bottom: 8px; padding-left: 10px; 
+    border-left: 3px solid var(--ink); 
+  }
+  .member-card p, .member-card li { font-size: 13px; color: var(--ink-secondary); line-height: 1.8; font-weight: 300; }
+  .member-card ul { padding-left: 16px; }
+
+  /* ===== 文章分类标签 ===== */
+  .article-cats { display: flex; gap: 8px; margin-bottom: 32px; flex-wrap: wrap; }
+  .cat-btn {
+    padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 500;
+    background: var(--bg-white); border: 1px solid var(--line); cursor: pointer;
+  }
+  .cat-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+  /* ===== 业务详情 ===== */
+  .practice-detail { max-width: 800px; margin: 0 auto; padding: 80px 0; }
+  .practice-detail .back { font-size: 14px; color: var(--ink-secondary); margin-bottom: 40px; cursor: pointer; display: inline-block; }
+  .practice-detail h1 { font-size: 36px; font-weight: 700; line-height: 1.3; letter-spacing: -0.5px; margin-bottom: 16px; }
+  .practice-detail .desc { font-size: 16px; color: var(--ink-secondary); line-height: 1.8; margin-bottom: 40px; font-weight: 300; }
+  .practice-detail .service-list { background: var(--bg-white); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .practice-detail .service-item { padding: 24px 32px; border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: baseline; }
+  .practice-detail .service-item:last-child { border-bottom: none; }
+  .practice-detail .service-num { font-size: 13px; color: var(--ink-tertiary); font-weight: 500; min-width: 28px; }
+  .practice-detail .service-name { font-size: 15px; font-weight: 500; }
+
+  /* ===== 联系 ===== */
+  .contact-section { background: var(--ink); border-radius: 24px; padding: 64px; margin: 40px 0; }
+  .contact-section h2 { font-size: 28px; color: #fff; font-weight: 700; margin-bottom: 12px; }
+  .contact-section > p { color: rgba(255,255,255,0.6); margin-bottom: 40px; font-weight: 300; }
+  .contact-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 48px; }
+  .contact-item .label { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .contact-item .value { font-size: 15px; color: #fff; line-height: 1.8; }
+
+  /* 联系表单 */
+  .contact-form { display: flex; flex-direction: column; gap: 16px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 12px; color: rgba(255,255,255,0.5); }
+  .form-group input, .form-group select, .form-group textarea {
+    background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 12px 16px; color: #fff; font-size: 14px;
+    font-family: inherit; outline: none; transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: rgba(255,255,255,0.4);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: #1a1a1a; color: #fff; }
+  .submit-btn {
+    background: #fff; color: var(--ink); border: none; border-radius: 999px;
+    padding: 14px 32px; font-size: 14px; font-weight: 600; cursor: pointer;
+    align-self: flex-start; margin-top: 8px; transition: transform 0.2s;
+  }
+  .submit-btn:hover { transform: translateY(-1px); }
+
+  /* 联系信息侧栏 */
+  .contact-info { display: flex; flex-direction: column; gap: 28px; }
+  .info-block .label { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .info-block .value { font-size: 14px; color: rgba(255,255,255,0.9); line-height: 1.8; }
+  .info-block .value a { color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.3); }
+  .info-block .value a:hover { border-color: #fff; }
+  .qr-placeholder {
+    width: 120px; height: 120px; background: rgba(255,255,255,0.1);
+    border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 8px;
+  }
+
+  /* ===== 页脚 ===== */
+  footer { max-width: 1200px; margin: 0 auto; padding: 40px; display: flex; justify-content: space-between; font-size: 13px; color: var(--ink-tertiary); }
+
+  /* ===== 响应式 ===== */
+  @media (max-width: 768px) {
+    .nav-inner { padding: 0 20px; }
+    .nav-links { display: none; }
+    .container { padding: 0 20px; }
+    .hero h1 { font-size: 24px; white-space: normal; }
+    .practice-grid { grid-template-columns: 1fr; }
+
+    .member-grid { grid-template-columns: 1fr; }
+
+    .article-item { grid-template-columns: 1fr; gap: 4px; padding: 20px; }
+    .contact-section { padding: 40px 28px; }
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    .form-row { grid-template-columns: 1fr; }
+    footer { flex-direction: column; gap: 8px; padding: 32px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="go('home')">
+      <div class="mark"><img src="assets/owl-logo.png" alt="William Team"></div>
+      <div class="text">刘亚玮 · 施忞旻 律师团队<div class="sub">国枫律师事务所</div></div>
+    </div>
+    <div class="nav-links">
+      <a data-view="home" onclick="go('home')">首页</a>
+      <a onclick="goHomeToPractices()">业务领域</a>
+      <a data-view="team" onclick="go('team')">团队</a>
+      <a data-view="articles" onclick="go('articles')">研究与出版物</a>
+    </div>
+    <a class="nav-cta" onclick="goHomeContact()">联系我们</a>
+  </div>
+</nav>
+
+<!-- ===== 视图：首页 ===== -->
+<div class="view active" id="view-home">
+  <div class="hero">
+    <div class="container">
+      <div class="hero-content">
+        <h1>私募股权 · 跨境并购 · 数据合规 · Web 3<br><em>以全球化视野，解决企业合规法律问题。</em></h1>
+        <p>国枫律师事务所刘亚玮、施忞旻律师团队，专注境内外投融资、并购重组、数据合规、Web3、ESG 与企业出海，服务覆盖亚太、欧洲、中东与北美。</p>
+        <a class="hero-btn" onclick="go('team')">了解团队 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="section">
+      <h2 class="section-title">业务领域</h2>
+      <p class="section-sub">六大核心业务方向</p>
+      <div class="practice-grid">
+        <div class="practice-card" style="cursor:pointer" onclick="go('practice', 'fund')">
+          <div class="practice-icon"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+          <h3>私募股权与投资基金</h3><p>基金管理人登记、基金募集设立与备案、下游投资、S 基金交易、投后管理与退出全周期服务。</p>
+        </div>
+        <div class="practice-card" style="cursor:pointer" onclick="go('practice', 'ma')">
+          <div class="practice-icon"><svg viewBox="0 0 24 24"><path d="M8 3L4 7l4 4"/><path d="M4 7h16"/><path d="M16 21l4-4-4-4"/><path d="M20 17H4"/></svg></div>
+          <h3>跨境并购与重组</h3><p>境内外兼并收购、外商投资、跨境架构搭建、合资合作、退市与私有化项目。</p>
+        </div>
+        <div class="practice-card" style="cursor:pointer" onclick="go('practice', 'data')">
+          <div class="practice-icon"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div>
+          <h3>数据合规与隐私保护</h3><p>数据出境、个人信息保护合规审计、数据资产登记与入表、上市数据合规评估与整改。</p>
+        </div>
+        <div class="practice-card" style="cursor:pointer" onclick="go('practice', 'web3')">
+          <div class="practice-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+          <h3>区块链与 Web3</h3><p>RWA 赛道、加密支付合规、NFT、数字资产法律结构设计与监管应对。</p>
+        </div>
+        <div class="practice-card" style="cursor:pointer" onclick="go('practice', 'esg')">
+          <div class="practice-icon"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2.98 0 8.08-5.1 10.17C14.5 18.63 13 20 11 20z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+          <h3>ESG 可持续发展</h3><p>供应链合规（如 UFLPA）、ESG 披露、绿色金融、可持续发展战略合规支持。</p>
+        </div>
+        <div class="practice-card" style="cursor:pointer" onclick="go('practice', 'global')">
+          <div class="practice-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg></div>
+          <h3>企业出海</h3><p>绿地投资、跨境产品销售、海外主体架构、外汇管制、贸易合规与当地资质获取。</p>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="section">
+      <h2 class="section-title">主要客户</h2>
+      <p class="section-sub">我们服务过的部分知名企业与机构</p>
+      <div class="clients-marquee">
+        <div class="marquee-row">
+          <div class="client-card"><img src="assets/clients/image120.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image124.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image129.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image130.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image131.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image134.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image135.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image137.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image138.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image140.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image141.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image142.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image143.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image144.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image145.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image147.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image156.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image157.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image158.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image159.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image120.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image124.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image129.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image130.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image131.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image134.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image135.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image137.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image138.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image140.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image141.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image142.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image143.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image144.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image145.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image147.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image156.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image157.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image158.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image159.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+        </div>
+        <div class="marquee-row reverse">
+          <div class="client-card"><img src="assets/clients/image160.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image165.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image166.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image168.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image170.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image173.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image174.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image175.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image176.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image177.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image178.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image179.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image181.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image183.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image186.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image188.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image191.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image194.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image195.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image196.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image160.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image165.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image166.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image168.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image170.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image173.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image174.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image175.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image176.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image177.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image178.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image179.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image181.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image183.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image186.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image188.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image191.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image194.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image195.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image196.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+        </div>
+        <div class="marquee-row slow">
+          <div class="client-card"><img src="assets/clients/image197.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image199.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image203.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image204.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image205.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image207.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image10.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image11.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image14.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image16.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image18.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image19.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image20.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image22.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image23.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image25.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image30.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image31.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image32.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image36.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image197.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image199.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image203.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image204.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image205.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/image207.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image10.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image11.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image14.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image16.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image18.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image19.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image20.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image22.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image23.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image25.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image30.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image31.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image32.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+          <div class="client-card"><img src="assets/clients/web3-image36.png" alt="客户LOGO" style="max-width: 130px; max-height: 36px; object-fit: contain;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <h2 class="section-title">最新研究</h2>
+      <p class="section-sub">来自团队公众号「律眼世情」</p>
+      <div class="article-list" id="home-articles"></div>
+      <div style="margin-top: 24px;">
+        <a onclick="go('articles')" style="font-size: 14px; font-weight: 500; cursor: pointer;">查看全部文章 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" id="contact">
+    <div class="contact-section">
+      <h2>联系我们</h2>
+      <p>如需法律咨询或合作，欢迎填写右侧表单或直接发邮件，我们将在 1-2 个工作日内回复。</p>
+      <div class="contact-grid">
+        <div>
+          <form class="contact-form" onsubmit="return submitContactForm(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>您的姓名</label>
+                <input type="text" id="cf-name" placeholder="张三" required>
+              </div>
+              <div class="form-group">
+                <label>您的邮箱</label>
+                <input type="email" id="cf-email" placeholder="zhangsan@example.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>咨询类型</label>
+              <select id="cf-type">
+                <option value="私募基金与投融资">私募基金与投融资</option>
+                <option value="跨境并购">跨境并购</option>
+                <option value="数据合规">数据合规与隐私保护</option>
+                <option value="Web3与数字资产">Web3 与数字资产</option>
+                <option value="企业出海">企业出海与 ESG</option>
+                <option value="其他合作">其他合作</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>请简单描述您的需求</label>
+              <textarea id="cf-message" placeholder="请简要说明您的问题或需求..." required></textarea>
+            </div>
+            <button type="submit" class="submit-btn">发送咨询</button>
+          </form>
+        </div>
+        <div class="contact-info">
+          <div class="info-block">
+            <div class="label">团队</div>
+            <div class="value">国枫律师事务所<br>刘亚玮、施忞旻律师团队<br>William Team</div>
+          </div>
+          <div class="info-block">
+            <div class="label">邮箱</div>
+            <div class="value"><a href="mailto:amy.luo@grandwaylaw.com">amy.luo@grandwaylaw.com</a></div>
+          </div>
+          <div class="info-block">
+            <div class="label">办公地址</div>
+            <div class="value">上海市黄浦区中山东二路600号<br>外滩金融中心 S2 幢 23 层</div>
+          </div>
+          <div class="info-block">
+            <div class="label">公众号</div>
+            <div class="value">关注「律眼世情」<br>获取最新法律研究</div>
+            <img src="assets/wechat-qr.jpg" alt="律眼世情公众号二维码" style="width: 120px; height: 120px; border-radius: 12px; margin-top: 8px; object-fit: cover;">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>© 2026 国枫律师事务所 · 刘亚玮、施忞旻律师团队</div>
+    <div>www.grandwaylaw.com &nbsp;|&nbsp; 本网站内容仅供参考，不构成法律意见</div>
+  </footer>
+</div>
+
+<!-- ===== 视图：团队 ===== -->
+<div class="view" id="view-team">
+  <div class="container">
+    <div class="section">
+      <h2 class="section-title">团队介绍</h2>
+      <p class="section-sub">由两位合伙人领衔的跨法域法律服务团队</p>
+      <div style="max-width: 720px; font-size: 16px; line-height: 2; font-weight: 300;">
+        <p style="margin-bottom: 20px;">刘亚玮律师与施忞旻律师共同领衔的国枫律师事务所 William Team，长期为世界 500 强企业、大中型中国企业、政府投资平台及国内外知名投资基金提供全生命周期法律服务。</p>
+        <p style="margin-bottom: 20px;">团队核心成员均拥有国内外知名法学院教育背景与红圈所/精品所执业经历，具备中国及美国纽约州律师资格、IAPP AIGP 人工智能治理认证、CFA ESG 资格等专业资质。</p>
+        <p style="margin-bottom: 20px;">行业覆盖硬科技与半导体、数字经济与金融科技、医疗健康、大消费与文娱、前沿技术（区块链与人工智能），地域涵盖亚太、欧洲、美国与中东。</p>
+      </div>
+    </div>
+
+        <div class="section">
+      <h2 class="section-title">主要客户</h2>
+      <p class="section-sub">我们服务过的部分知名企业与机构</p>
+      <div class="clients-marquee">
+        <div class="marquee-row">
+        <div class="client-card"><img src="assets/clients/image120.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image124.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image129.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image130.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image131.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image134.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image135.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image137.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image138.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image140.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image141.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image142.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image143.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image144.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image145.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image147.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image156.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image157.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image158.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image159.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image120.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image124.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image129.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image130.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image131.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image134.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image135.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image137.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image138.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image140.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image141.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image142.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image143.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image144.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image145.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image147.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image156.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image157.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image158.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        <div class="client-card"><img src="assets/clients/image159.png" alt="客户LOGO" style="max-width: 100px; max-height: 28px; object-fit: contain;"></div>
+        </div>
+      </div>
+    </div>
+
+<div class="section">
+      <h2 class="section-title">核心成员</h2>
+      <p class="section-sub">合伙人、授薪合伙人与资深律师</p>
+      <div class="member-grid" id="team-members"></div>
+    </div>
+
+    
+  </div>
+</div>
+
+<!-- ===== 视图：文章列表 ===== -->
+<div class="view" id="view-articles">
+  <div class="container">
+    <div class="section">
+      <h2 class="section-title">研究与出版物</h2>
+      <p class="section-sub">来自团队公众号「律眼世情」的法律实务研究</p>
+      <div class="article-cats" id="article-cats"></div>
+      <div class="article-list" id="all-articles"></div>
+      <div style="margin-top: 32px; padding: 24px; background: var(--bg-white); border: 1px solid var(--line); border-radius: 12px; font-size: 14px; color: var(--ink-secondary);">
+        <strong>更多文章</strong>：本网站展示团队精选研究成果，全部五百余篇文章请关注公众号「律眼世情」查看。
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 视图：业务详情 ===== -->
+<div class="view" id="view-practice">
+  <div class="container">
+    <div class="practice-detail">
+      <a class="back" onclick="go('home')">← 返回首页</a>
+      <h1 id="practice-title"></h1>
+      <p class="desc" id="practice-desc"></p>
+      <div class="service-list" id="practice-services"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== 视图：文章详情 ===== -->
+<div class="view" id="view-article">
+  <div class="container">
+    <div class="article-detail">
+      <a class="back" onclick="go('articles')">← 返回文章列表</a>
+      <h1 id="detail-title"></h1>
+      <div class="meta" id="detail-meta"></div>
+      <div class="content" id="detail-content"></div>
+      <div class="source" id="detail-source"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== 文章数据（来自公众号「律眼世情」）=====
+const ARTICLES = [
+  {
+    id: 1, date: '2026.09', tag: '数据合规', cat: 'data',
+    title: 'EDPB《生成式AI背景下网络爬取指南》解读（下）：合法利益三步测试与特殊类别数据',
+    authors: '王小雅、周禹洛',
+    summary: '本篇进入《指南》核心问题：企业究竟能以什么为依据，把爬取而来的公开数据用于生成式AI训练。答案的落点是"合法利益"，但这条路并不宽。',
+    content: [
+      '<strong>合法利益的三步测试</strong>：EDPB 要求企业依次完成"目的性测试—必要性测试—平衡测试"。目的性测试要求爬取目的与原始发布者的合理期待不冲突；必要性测试要求数据最小化，仅爬取实现目的所必需的字段；平衡测试则要求企业证明其利益优于数据主体的基本权利与自由。',
+      '<strong>特殊类别数据的处理</strong>：对于种族、政治观点、宗教信仰、生物识别数据等特殊类别个人数据，《指南》要求"举证换空间"——企业必须证明不存在合理期待被推翻的情形，且已采取符合最新技术水平的保障措施，包括模型训练中的输出过滤与隐私攻击防御。',
+      '<strong>匿名化与假名化</strong>：同次全会通过的《匿名化指南》与本《指南》配套适用。匿名化是彻底的免责路径，但门槛极高；假名化仍属于个人数据范畴，不能作为合规豁免理由。',
+      '<strong>对中国企业的启示</strong>：若 AI 产品面向欧盟用户开放，或训练数据包含大量欧盟数据主体个人数据，即落入 GDPR 射程。证据链的完整性和可论证性将成为判断合规与否的关键因素。'
+    ],
+    source: 'https://mp.weixin.qq.com/s/Ih7g7BBD6-8YNHXKJKsKDA'
+  },
+  {
+    id: 2, date: '2026.08', tag: '数据合规', cat: 'data',
+    title: 'EDPB《生成式AI背景下网络爬取指南》解读（上）：适用范围、角色认定与透明度义务',
+    authors: '王小雅、周禹洛',
+    summary: '2026年7月，欧盟数据保护委员会（EDPB）通过《关于在生成式人工智能背景下开展网络爬取的指南》。这是EDPB首份专门以"网络爬取"为主题的指南。',
+    content: [
+      '<strong>出台背景</strong>：求职者在招聘平台公开职业经历、患者在医疗论坛讲述病情、父亲在社交平台上传家庭照片——这些公开信息能否被 AI 公司批量下载用于模型训练？《指南》正面回应了这一普遍性的合规命题。',
+      '<strong>适用范围</strong>：按 GDPR 第3条，即使企业在欧盟境内没有设立机构，只要向欧盟数据主体提供商品或服务，或监测其在欧盟境内的行为，即落入适用范围。两类容易被忽略的角色：对外提供训练数据集的供应商（可能被认定为独立控制者甚至共同控制者），以及接受委托执行爬取的服务商（可能被认定为处理者）。',
+      '<strong>爬取四步骤</strong>：①定义收集标准（排除 robots.txt、ai.txt、CAPTCHA 反对爬取的网站）；②提取；③清洗；④结构化与存储。企业应将合规义务挂载到工程流程上，并留下可回溯的书面记录。',
+      '<strong>透明度义务</strong>："不成比例的努力"不是免死金牌。控制者必须以清晰简明的语言公开告知：所涉个人数据类别、处理目的与合法性基础、数据来源的精确指示、爬虫特征等。'
+    ],
+    source: 'https://mp.weixin.qq.com/s/hNtilyA46UKlO_VweAdq1g'
+  },
+  {
+    id: 3, date: '2026.08', tag: '私募股权', cat: 'fund',
+    title: '私募基金新规观察——54号文系列解读（全四篇）',
+    authors: '施忞旻、王小雅',
+    summary: '2026年6月，国务院办公厅印发54号文，重塑私募基金监管框架。本系列从制度坐标、国资基金合规、退出与对赌边界、管理人日常合规四维度展开。',
+    content: [
+      '<strong>制度背景</strong>：2026年6月3日，《国务院办公厅关于加强监管防范风险促进私募投资基金高质量发展的指导意见》（国办函〔2026〕54号）发布。该文件与2024年"创投十七条"、2025年政府投资基金1号文共同构成"促发展—管资金—强监管"的政策三部曲，标志行业监管从协会自律为主转向行政监管为主。',
+      '<strong>第一篇：监管坐标重构</strong>：从"管产品"到"管生态"。54号文将监管从围绕登记备案的产品监管，推向覆盖出资主体、中介机构和风险处置的生态治理。准入会商前置、行政监管主导、监管对象扩展三个范式转换。',
+      '<strong>第二篇：国资基金合规</strong>：国资基金同时受私募基金监管、财政监管和国资监管的多重约束。按出资与管理角色划分三种基金形态（国资LP+市场化GP、国资GP+市场化LP、混合型），并提出分类合规路径。',
+      '<strong>第三篇：退出与对赌</strong>：围绕对赌协议规范化、名股实债禁令和退出渠道拓宽三条线索，构建投资属性判断、合同机制审查、公司法与国资程序、执行与定价四层审查框架。',
+      '<strong>第四篇：管理人日常合规</strong>：按"确定性"排列合规优先级——信息披露全面对标、存量产品穿透体检、人员治理与募集托管框架搭建。'
+    ],
+    source: 'https://mp.weixin.qq.com/s/gp6L5mBFaYJMwZJvTcSb0w'
+  },
+  {
+    id: 4, date: '2026.08', tag: '数据合规', cat: 'data',
+    title: '《人工智能拟人化互动服务管理暂行办法》解读',
+    authors: '纪佳琪',
+    summary: '我国首部专门针对AI情感交互服务的立法，标志着"AI伴侣""虚拟陪伴"等业态正式告别监管真空。',
+    content: [
+      '<strong>出台背景</strong>：2026年4月10日，国家网信办等五部门联合公布《人工智能拟人化互动服务管理暂行办法》，自2026年7月15日起施行。AI情感陪伴行业市场规模预计2028年将突破595亿元，但伴随情感依赖、未成年人保护缺失、数据隐私隐患等多重风险。',
+      '<strong>适用范围</strong>：利用人工智能技术向境内公众提供模拟自然人人格特征、思维模式和沟通风格的持续性情感互动服务。智能客服、知识问答、工作助手、学习教育等不涉及情感互动的工具型AI被排除在外。',
+      '<strong>核心制度</strong>：针对"AI伴侣""虚拟陪伴"等业态设定了情感依赖防控、未成年人保护、交互数据隐私、伦理偏差等方面的合规义务。以"小快灵"立法形式，在情感AI这一前沿领域划定安全红线。',
+      '<strong>灰色地带</strong>："过度迎合""情感操纵"的认定标准、跨境执法的有效性、法律责任的衔接，仍需后续执法实践和立法完善。'
+    ],
+    source: 'https://mp.weixin.qq.com/s/lz7Jzu1s4d3W04FUjBprgg'
+  },
+  {
+    id: 5, date: '2026.07', tag: 'Web3', cat: 'web3',
+    title: 'Web3 | 从灰色博弈到合规衍生品：CFTC 新规下预测市场法律边界全解析',
+    authors: '牟鑫',
+    summary: '2026年6月，CFTC正式发布《预测市场；公共利益认定》拟议规则，构建分层、标准化的完整监管框架。',
+    content: [
+      '<strong>预测市场的演变</strong>：从18世纪欧洲街头的事件押注，到上世纪90年代爱荷华电子市场（IEM）的学术研究定位，再到今天覆盖宏观经济指标、地缘冲突、文娱事件的标准化交易，预测市场长期游离于金融监管与州赌博法规的夹缝之间。',
+      '<strong>三层递进监管架构</strong>：CFTC新规构建了从"是否涉及受限活动"判定，到公共利益多因素测试，再到分层许可的完整路径。体育合约的分层监管是最具产业影响的转变。',
+      '<strong>范式转变</strong>：五年前预测市场被视为"赌博的华丽包装"，今天CFTC将其认可为合法的、可监管的、具有经济效用的金融工具。新规不是"什么都能做"，也不是"什么都不能做"，而是"如何将产品设计得更好"。',
+      '<strong>对从业者的启示</strong>：预测市场的合规元年已经到来，未来竞争不再是流量博弈，而是产品边界设计与监管逻辑的深度契合。'
+    ],
+    source: 'https://mp.weixin.qq.com/s/c68fwg8AZrkvAVs6XZkPhg'
+  },
+  {
+    id: 6, date: '2026.07', tag: '私募股权', cat: 'fund',
+    title: '私募基金新规观察（三）：退出不是等来的——对赌、回购与清算的合规边界',
+    authors: '施忞旻、王小雅',
+    summary: '围绕54号文首次提出的对赌协议规范化、名股实债禁令和退出渠道拓宽三条线索，梳理司法口径演进与审查框架。',
+    content: [
+      '<strong>政策背景</strong>：2024年"创投十七条"、2025年政府投资基金1号文和2026年54号文连续要求拓宽退出渠道。退出是三份政策共同确认的行业堵点。',
+      '<strong>对赌协议规范化</strong>：54号文首次从监管层面提出对赌协议规范化要求。文章梳理了从九民纪要到公司法司法解释征求意见稿的司法口径演进，构建投资属性判断、合同机制审查、公司法与国资程序、执行与定价四层审查框架。',
+      '<strong>名股实债禁令</strong>：54号文明确禁止名股实债。文章分析了违法减资时的资金返还、恢复原状及责任人员赔偿责任，并指出真正能保护投资者利益的是合同条款的精确性和可执行性。',
+      '<strong>退出渠道</strong>：分析S基金、并购、份额转让和清算退出的制度供给现状。'
+    ],
+    source: 'https://mp.weixin.qq.com/s/I5oqPbao1Go3lioiggsVog'
+  },
+  {
+    id: 7, date: '2026.07', tag: '私募股权', cat: 'fund',
+    title: '私募基金新规观察（二）：不只是LP——54号文下国资基金的合规重构与风控挑战',
+    authors: '施忞旻、王小雅',
+    summary: '54号文将私募基金监管从"管产品"推进到"管生态"。本篇聚焦国资基金在多重监管下的合规重构。',
+    content: [
+      '<strong>国资基金的特殊地位</strong>：国资基金（包括政府投资基金和国有企业投资基金）同时受私募基金监管、财政监管和国资监管的多重约束。54号文第八条专门规定了国有企业投资基金的特别规制。',
+      '<strong>典型痛点</strong>：以审计样本揭示资金沉淀、名股实债等行业典型痛点。信披办法9月1日施行，国资基金与市场化基金适用同一套规则。',
+      '<strong>分类合规路径</strong>：按出资与管理角色划分三种基金形态——国资LP+市场化GP、国资GP+市场化LP、混合型，分别提出分类合规路径和行动优先级。',
+      '<strong>监管协同框架</strong>：54号文第七条建立了监管协同框架，将私募基金监管、财政监管、国资监管放入统一框架。'
+    ],
+    source: 'https://mp.weixin.qq.com/s/EnbMLttjA2iTevFKyZFLqg'
+  }
+];
+
+// 补充文章列表（只有链接，直接跳公众号）
+const EXTRA_ARTICLES = [
+  {
+    "id": 8,
+    "title": "私募基金新规观察（三）｜退出不是等来的：对赌、回购与清算",
+    "date": "2025-2026",
+    "tag": "私募基金",
+    "cat": "fund",
+    "url": "https://mp.weixin.qq.com/s/I5oqPbao1Go3lioiggsVog",
+    "hasContent": false
+  },
+  {
+    "id": 9,
+    "title": "CRS系列（四）：香港、欧盟、开曼三大区域CARF合规实操指引",
+    "date": "2025-2026",
+    "tag": "私募基金",
+    "cat": "fund",
+    "url": "https://mp.weixin.qq.com/s/i_Abu9dGXRD6h-iBl4pfPA",
+    "hasContent": false
+  },
+  {
+    "id": 10,
+    "title": "CRS系列（四）：香港、欧盟及开曼群岛CARF及CRS 2.0立法观察",
+    "date": "2025-2026",
+    "tag": "私募基金",
+    "cat": "fund",
+    "url": "https://mp.weixin.qq.com/s/I3dx4Qg1ov5vK93f77iDpw",
+    "hasContent": false
+  },
+  {
+    "id": 11,
+    "title": "CRS系列（三）：中国税收居民个人红筹架构的税收风险解析（下）",
+    "date": "2025-2026",
+    "tag": "私募基金",
+    "cat": "fund",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 12,
+    "title": "CRS系列（三）：中国税收居民个人红筹架构的税收风险解析（上）",
+    "date": "2025-2026",
+    "tag": "私募基金",
+    "cat": "fund",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 13,
+    "title": "私募基金与投融资｜CRS系列（二）: 个人境外证券投资的税务申报攻略",
+    "date": "2025-2026",
+    "tag": "私募基金",
+    "cat": "fund",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 14,
+    "title": "业绩｜国枫助力浙江省新能源汽车产业基金对时空道宇完成20亿元投资",
+    "date": "2025-2026",
+    "tag": "私募基金",
+    "cat": "fund",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 15,
+    "title": "私募基金与投融资 | 全球并购市场与法律变局（2022-2025H1）",
+    "date": "2025-2026",
+    "tag": "私募基金",
+    "cat": "fund",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 16,
+    "title": "私募基金与投融资 | 管理人怠于履行退出期和清算期义务的风险防控（下）",
+    "date": "2025-2026",
+    "tag": "私募基金",
+    "cat": "fund",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 17,
+    "title": "数据合规｜漫画普法 Bartz v. Anthropic",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 18,
+    "title": "业绩 | 数据合规先行——国枫助力昆山市第一人民医院数据数据集挂牌",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/1TjWFT5GKMIzcHesP1uO6w",
+    "hasContent": false
+  },
+  {
+    "id": 19,
+    "title": "动态｜智行合规·共创未来——AI应用与数据安全政策交流解读会",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/boWrULq8W6sjzAJw1Orr7Q",
+    "hasContent": false
+  },
+  {
+    "id": 20,
+    "title": "数据合规 | Token出海启示录",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/5uo79bSLT3dLyUuvEsu8tw",
+    "hasContent": false
+  },
+  {
+    "id": 21,
+    "title": "数据合规｜上海数据出境负面清单管理办法解读",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/ZbPBXtscLs1dPDCFohVx9w",
+    "hasContent": false
+  },
+  {
+    "id": 22,
+    "title": "出海｜在碎片与统一之间：美国AI监管的演进与博弈（下）",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 23,
+    "title": "出海｜在碎片与统一之间：美国AI监管的演进与博弈（上）",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 24,
+    "title": "数据合规 | OpenClaw的安全边界与合规风险",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 25,
+    "title": "动态 | 国枫通过认证成功入驻上海城市可信数据空间生态平台",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 26,
+    "title": "数据合规｜TikTok合资公司方案落地：数据主权博弈下的美国合规新范式",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 27,
+    "title": "数据合规｜从Minimax递表看本土大模型如何做合规",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 28,
+    "title": "数据合规 | 《个人信息保护合规审计管理办法》速读",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 29,
+    "title": "数据合规 | 卫星互联网数据的想象空间",
+    "date": "2025-2026",
+    "tag": "数据合规",
+    "cat": "data",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 30,
+    "title": "Web3｜一文读懂：阿联酋ADGM虚拟资产牌照申请实务指南",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 31,
+    "title": "Web3 | 八部门《通知》及证监会第1号公告下的监管立场",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 32,
+    "title": "Web3 | 重磅！中国RWA：万亿境内资产出海的合规通道开启",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 33,
+    "title": "动态 | 国枫律师受邀出席上海区块链生态发展年会",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 34,
+    "title": "Web3｜数字人民币余额计息意味着什么？",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 35,
+    "title": "动态｜聚焦Web3合规创新，国枫律师受邀前往天驰君泰开展业务交流",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 36,
+    "title": "Web3 | 国枫携手BlockSec举办Web3论坛并发布《加密支付合规手册》",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 37,
+    "title": "Web3｜趣解威士忌RWA",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 38,
+    "title": "Web3 | Robinhood的RWA产品真的映射了吗？",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 39,
+    "title": "Web3 | 一文读懂：RWA（真实世界资产代币化）的法律实践",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 40,
+    "title": "Web3丨透视Polymarket带来的信息金融新问题",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 41,
+    "title": "Web3丨一文读懂GENIUS法案：监管大幕拉开",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 42,
+    "title": "Web3 | 一文读懂：新加坡DTSP新政全梳理",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 43,
+    "title": "Web3 | 稳定币江湖（四）：缘起、演进和竞争格局",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 44,
+    "title": "Web3 | 稳定币江湖（一）：稳定币监管新政解读",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 45,
+    "title": "Web3｜稳定币江湖系列（三）：稳定币稳定机制要素拆解",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 46,
+    "title": "Web3｜稳定币江湖系列（二）：USDT和USDC前世今生",
+    "date": "2025-2026",
+    "tag": "Web3",
+    "cat": "web3",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 47,
+    "title": "动态 | 国枫律师受邀出席出海合规与品牌全球化实务研讨会",
+    "date": "2025-2026",
+    "tag": "企业出海",
+    "cat": "global",
+    "url": "https://mp.weixin.qq.com/s/obVBjrHryml2nGjRDsrjjQ",
+    "hasContent": false
+  },
+  {
+    "id": 48,
+    "title": "动态｜解读数字出海合规新共识：企业数字出海法治保障讨论会",
+    "date": "2025-2026",
+    "tag": "企业出海",
+    "cat": "global",
+    "url": "https://mp.weixin.qq.com/s/F43CY-L6rtojHbZSvpldmw",
+    "hasContent": false
+  },
+  {
+    "id": 49,
+    "title": "动态｜聚焦中亚投资与港股ESG合规实务培训",
+    "date": "2025-2026",
+    "tag": "企业出海",
+    "cat": "global",
+    "url": "https://mp.weixin.qq.com/s/_T8o8pCN3xKcrt9eucI4hQ",
+    "hasContent": false
+  },
+  {
+    "id": 50,
+    "title": "CBAM系列 | 碳边境调节机制入门：从立法逻辑到企业责任",
+    "date": "2025-2026",
+    "tag": "企业出海",
+    "cat": "global",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 51,
+    "title": "ESG | 生态环境法典：中国第二部以法典命名的法律",
+    "date": "2025-2026",
+    "tag": "企业出海",
+    "cat": "global",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 52,
+    "title": "出海｜从必益出海观察国际教育的合规博弈与长期实践",
+    "date": "2025-2026",
+    "tag": "企业出海",
+    "cat": "global",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 53,
+    "title": "出海｜印度PN3外资限制政策实务解析与中国企业应对策略",
+    "date": "2025-2026",
+    "tag": "企业出海",
+    "cat": "global",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 54,
+    "title": "出海 | 中美博弈新常态：出海企业的合规战略升级（三）",
+    "date": "2025-2026",
+    "tag": "企业出海",
+    "cat": "global",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 55,
+    "title": "国枫观察 | 中美博弈新常态：出海企业的合规战略升级（二）",
+    "date": "2025-2026",
+    "tag": "企业出海",
+    "cat": "global",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 56,
+    "title": "出海 | 中美博弈新常态：出海企业的合规战略升级（一）",
+    "date": "2025-2026",
+    "tag": "企业出海",
+    "cat": "global",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 57,
+    "title": "ESG | 医药上市公司ESG信息披露合规",
+    "date": "2025-2026",
+    "tag": "企业出海",
+    "cat": "global",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 58,
+    "title": "William Team实习手记 | 于温暖处淬炼，在星光下成长",
+    "date": "2025-2026",
+    "tag": "青年律师",
+    "cat": "youth",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 59,
+    "title": "从活在合伙人的影子里到独立面对客户：青年律师的市场化成长路径",
+    "date": "2025-2026",
+    "tag": "青年律师",
+    "cat": "youth",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  },
+  {
+    "id": 60,
+    "title": "动态｜国枫与数智健康成果转化产业化基地达成战略合作",
+    "date": "2025-2026",
+    "tag": "团队动态",
+    "cat": "news",
+    "url": "https://mp.weixin.qq.com/s/IWBhKdKLqo3cKvQqHf__8Q",
+    "hasContent": false
+  },
+  {
+    "id": 61,
+    "title": "动态 | 国枫律师受邀出席钱伯斯高质量发展论坛2026-香港站",
+    "date": "2025-2026",
+    "tag": "团队动态",
+    "cat": "news",
+    "url": "https://mp.weixin.qq.com/s/UX_QS1eNJ3iMiud6N8TROQ",
+    "hasContent": false
+  },
+  {
+    "id": 62,
+    "title": "荣誉 | 国枫合伙人施忞旻律师荣膺LegalOne 2025年度长三角法律大奖",
+    "date": "2025-2026",
+    "tag": "团队动态",
+    "cat": "news",
+    "url": "https://mp.weixin.qq.com/s/22Twf8AMrvt0ghvcrLJGVQ",
+    "hasContent": false
+  }
+];
+
+// ===== 文章分类 =====
+const ARTICLE_CATS = [
+  { id: 'all', name: '全部' },
+  { id: 'fund', name: '私募基金与投融资' },
+  { id: 'data', name: '数据合规与隐私保护' },
+  { id: 'web3', name: 'Web3 与数字资产' },
+  { id: 'global', name: '企业出海与 ESG' },
+  { id: 'youth', name: '青年律师成长' },
+  { id: 'honors', name: '业绩与荣誉' },
+];
+
+// ===== 团队成员数据 =====
+const MEMBERS = [
+  {
+    name: '刘亚玮', enName: 'William Liu', email: 'william.liu@grandwaylaw.com', avatar: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/QP35baX1ooOoIlxjGdPc0OtFn9e', title: '合伙人',
+    edu: '复旦大学法学学士 / 纽约大学法学硕士',
+    expertise: '私募股权和投资基金、跨境并购与重组、隐私保护及数据安全、区块链、可持续发展ESG、企业出海',
+    qualifications: '中国律师执业资格、美国纽约州注册律师资格',
+    honors: '司法部"全国千名涉外律师人才"',
+    social: '上海市律师协会"国际投资与一带一路"专业委员会委员；多次受邀在国内外就中国法律问题发表演讲',
+    clients: '国投先导、孚腾资本、浙江省创新投资集团、中国信达、红杉资本、日本软银、光速创投、云九资本、施耐德电气、上汽集团、通用电气等',
+    languages: '中文、英文'
+  },
+  {
+    name: '施忞旻', enName: 'Devon Shi', email: 'devon.shi@grandwaylaw.com', avatar: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/J5khbFmyeoPWjExMMNTcQUBBnXf', title: '合伙人',
+    edu: '华东政法大学法学/金融学双学士 / 英国爱丁堡大学法学硕士 / 华盛顿大学管理学硕士',
+    expertise: '私募股权和投资基金、企业兼并与收购、隐私保护及数据安全、ESG',
+    qualifications: '中国律师执业资格、IAPP AIGP（人工智能治理专业人士）、EXIN数据保护官、CFA ESG Investing、CCRC-PIPCA个人信息保护合规审计师',
+    honors: '2024年黄浦区十佳优秀青年律师、2025年度LEGALBAND长三角法律大奖-TMT杰出律师、《商法》2025年度杰出交易（新奥能源183.6亿港元私有化项目数据合规主办律师）',
+    social: '上海市司法局鼎新法治人才库成员、上海市律师协会"ESG"专业委员会委员、国枫数据合规业务组主要召集人之一',
+    clients: '国投先导、孚腾资本、中国信达、浙江省创新投资集团、日本软银、红杉资本、哔哩哔哩、复星集团、诺亚财富、歌斐资产等',
+    languages: '中文、英文'
+  },
+  {
+    name: '牟鑫', enName: 'Simon Mou', email: 'simon.mou@grandwaylaw.com', avatar: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/ZHlabMorVo3Z7oxA7rlczjITnAc', title: '授薪合伙人',
+    edu: '华东政法大学法学学士 / 伦敦政治经济学院法学硕士',
+    expertise: '私募股权和投资基金、跨境并购与重组、区块链、企业出海',
+    qualifications: '中国律师执业资格',
+    honors: '',
+    social: '携手知名Web3安全与合规服务商BlockSec共同撰写《加密支付合规手册》',
+    clients: '国投先导、孚腾资本、浙江省创新投资集团、中芯聚源、Bilibili、都乐集团、芯耀辉、进迭时空、AG电竞俱乐部等',
+    languages: '中文、英文'
+  },
+  {
+    name: '王小雅', enName: 'Soonie Wang', email: 'soonie.wang@grandwaylaw.com', avatar: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/EvHab6IQiooAGsxI5CDcyitXnQh', title: '资深律师',
+    edu: '复旦大学法学学士',
+    expertise: '境内外投融资及兼并收购、境内外基金、数据交易及数据合规、区块链',
+    qualifications: '中国律师执业资格、中国注册会计师（非执业会员）、CCIA大模型安全高级职业技术水平',
+    honors: '第五届金线奖-非诉影响力奖（个人信息保护与数据合规领域）',
+    social: '受邀为中国信达提供公益培训、参与"富途X国枫X SAIF"线上闭门分享会',
+    clients: '',
+    languages: '中文、英文'
+  },
+  {
+    name: '官欣', enName: 'Nicole Guan', email: 'nicole.guan@grandwaylaw.com', avatar: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/UqSrbqIvgohvFsxj0Llccywqngc', title: '资深律师',
+    edu: '外交学院法学学士 / 对外经济贸易大学法学硕士',
+    expertise: '境内外基金业务、境内外投融资及兼并收购、企业出海、ESG',
+    qualifications: '中国律师执业资格',
+    honors: '',
+    social: '临港新片区"走出去"综合服务平台服务商联盟成员，提供公益法律咨询',
+    clients: '',
+    languages: '中文、英文'
+  },
+  {
+    name: '胡艺桐', enName: 'Leton Hu', email: 'leton.hu@grandwaylaw.com', avatar: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/XG1UbyHpOoGqo8xU0gKcnZrtnlh', title: '律师',
+    edu: '华东政法大学法学学士',
+    expertise: '私募股权和投资基金、数据合规、企业出海',
+    qualifications: '中国律师执业资格、基金从业资格',
+    honors: '',
+    social: '参与私募基金合规研究系列文章撰写',
+    clients: '',
+    languages: '中文、英文'
+  },
+  {
+    name: '周禹洛', enName: 'Raphael Zhou', email: 'raphael.zhou@grandwaylaw.com', avatar: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SdZUbjSbbolC6Xx8MaxcQaVxnRg', title: '律师',
+    edu: '复旦大学法学学士',
+    expertise: '数据合规与隐私保护、人工智能合规',
+    qualifications: '中国律师执业资格',
+    honors: '',
+    social: '参与EDPB网络爬取指南解读系列文章撰写',
+    clients: '数据合规、AI服务相关客户',
+    languages: '中文、英文'
+  },
+  {
+    name: '骆晔', enName: 'Amy Luo', email: 'amy.luo@grandwaylaw.com', avatar: 'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/VTvIbe6l5o4Dfcx3ntpcZwMTnIg', title: '律师',
+    edu: '',
+    expertise: '',
+    qualifications: '',
+    honors: '',
+    social: '',
+    clients: '',
+    languages: ''
+  }
+];
+
+// ===== 业务领域数据 =====
+const PRACTICES = [
+  {
+    id: 'fund', title: '私募股权与投资基金',
+    desc: '覆盖基金全生命周期的法律服务，从管理人登记、基金设立到投资退出，为政府引导基金、市场化GP与LP提供合规与交易支持。',
+    services: [
+      '基金管理人登记、重大事项变更与日常合规',
+      '基金募集设立与备案（创投、股权、并购、基础设施、REITs）',
+      '国资基金、政府引导基金合规与多重监管协调',
+      '下游投资项目法律尽职调查与交易结构设计',
+      'S基金交易、份额转让与二手份额基金',
+      '投后管理、公司治理与投资人权益保护',
+      '基金清算、退出路径规划与投资人纠纷处理'
+    ]
+  },
+  {
+    id: 'ma', title: '跨境并购与重组',
+    desc: '横跨境内外的并购重组交易经验，为中国企业出海并购与外资进入中国提供全流程法律支持。',
+    services: [
+      '境内外兼并收购项目全流程（尽调、谈判、交割）',
+      '外商投资准入、负面清单与安全审查',
+      '跨境股权架构搭建与税务结构设计',
+      '合资合作、战略联盟与股东协议谈判',
+      '上市公司退市、私有化与分拆上市',
+      '跨境资产重组、债务重组与破产重整',
+      '反垄断申报与经营者集中审查'
+    ]
+  },
+  {
+    id: 'data', title: '数据合规与隐私保护',
+    desc: '从数据出境到数据资产入表，覆盖数据全生命周期的合规体系建设，协助企业应对境内外监管要求。',
+    services: [
+      '数据出境安全评估、标准合同备案与认证',
+      '个人信息保护合规审计与个人信息保护影响评估（PIA）',
+      '数据资产登记、入表与数据交易合规',
+      '上市数据合规评估、整改与保荐机构配合',
+      '网络安全等级保护与关键信息基础设施保护',
+      'AI训练数据合规与生成式AI服务合规',
+      '数据合规培训、制度体系搭建与年度审计支持'
+    ]
+  },
+  {
+    id: 'web3', title: '区块链与 Web3',
+    desc: '深耕数字资产与区块链前沿领域，为项目方、投资机构与交易所提供合规结构设计与监管应对方案。',
+    services: [
+      'RWA（真实世界资产代币化）法律结构设计',
+      '加密支付、稳定币与虚拟货币交易合规',
+      'NFT 发行、数字收藏品与IP授权合规',
+      '数字资产法律性质认定与监管政策研究',
+      '智能合约审查、链上数据合规与DeFi风险评估',
+      '预测市场、数字证券与STO合规框架',
+      'Web3 项目海外架构设计与监管套利路径'
+    ]
+  },
+  {
+    id: 'esg', title: 'ESG 可持续发展',
+    desc: '将ESG合规融入企业战略与供应链管理，协助企业应对国际可持续披露要求与贸易合规挑战。',
+    services: [
+      '供应链合规（UFLPA、欧盟CSRD、强迫劳动筛查）',
+      'ESG披露、可持续发展报告与TCFD/ISSB框架',
+      '绿色金融、可持续挂钩融资与碳交易合规',
+      '气候变化相关法律风险评估与诉讼应对',
+      '反强迫劳动合规体系搭建与审计支持',
+      'ESG投资策略、影响力投资与基金ESG尽调',
+      '生物多样性、循环经济等新兴议题合规咨询'
+    ]
+  },
+  {
+    id: 'global', title: '企业出海',
+    desc: '为中国企业全球化布局提供从架构设计到落地运营的一站式跨境法律服务，覆盖亚太、欧洲、中东与北美。',
+    services: [
+      '绿地投资、跨境并购与海外架构设计',
+      '海外主体设立、合规运营与年度维护',
+      '跨境产品销售、市场准入与消费者合规',
+      '外汇管制、跨境资金流动与ODI/FDI备案',
+      '贸易合规、出口管制与经济制裁应对',
+      '海外知识产权布局、商标专利与维权诉讼',
+      '当地劳工合规、税务架构与用工风险防范'
+    ]
+  }
+];
+
+// ===== 路由逻辑 =====
+function go(view, articleId) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+
+  if (view === 'article' && articleId) {
+    renderArticleDetail(articleId);
+    document.getElementById('view-article').classList.add('active');
+  } else if (view === 'practice' && articleId) {
+    renderPracticeDetail(articleId);
+    document.getElementById('view-practice').classList.add('active');
+  } else {
+    document.getElementById('view-' + view).classList.add('active');
+    const navLink = document.querySelector(`.nav-links a[data-view="${view}"]`);
+    if (navLink) navLink.classList.add('active');
+    if (view === 'home') renderHomeArticles();
+    if (view === 'team') renderMembers();
+    if (view === 'articles') { renderArticleCats(); renderAllArticles(); }
+  }
+  window.scrollTo(0, 0);
+}
+
+function goHomeContact() {
+  go('home');
+  setTimeout(() => {
+    const el = document.getElementById('contact');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  }, 100);
+}
+
+function submitContactForm(e) {
+  e.preventDefault();
+  
+  const name = document.getElementById('cf-name').value.trim();
+  const email = document.getElementById('cf-email').value.trim();
+  const type = document.getElementById('cf-type').value;
+  const message = document.getElementById('cf-message').value.trim();
+  
+  if (!name || !email || !message) {
+    alert('请填写完整信息');
+    return false;
+  }
+  
+  const subject = `法律咨询 - ${type} - ${name}`;
+  const body = `您好，
+
+我通过官网咨询表单提交了以下需求：
+
+【姓名】${name}
+【邮箱】${email}
+【咨询类型】${type}
+【需求描述】
+${message}
+
+期待您的回复，谢谢！`;
+  
+  const mailtoLink = `mailto:amy.luo@grandwaylaw.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  window.location.href = mailtoLink;
+  
+  alert('已为您唤起邮件客户端，请确认并发送邮件。');
+  return false;
+}
+
+// ===== 渲染函数 =====
+function renderHomeArticles() {
+  const container = document.getElementById('home-articles');
+  container.innerHTML = ARTICLES.slice(0, 3).map(a => `
+    <div class="article-item" onclick="go('article', ${a.id})">
+      <div class="article-date">${a.date}</div>
+      <div class="article-title">${a.title}</div>
+      <div class="article-tag">${a.tag}</div>
+    </div>
+  `).join('');
+}
+
+let currentCat = 'all';
+
+function renderArticleCats() {
+  const container = document.getElementById('article-cats');
+  container.innerHTML = ARTICLE_CATS.map(c => `
+    <div class="cat-btn ${currentCat === c.id ? 'active' : ''}" onclick="filterCat('${c.id}')">${c.name}</div>
+  `).join('');
+}
+
+function filterCat(cat) {
+  currentCat = cat;
+  renderArticleCats();
+  renderAllArticles();
+}
+
+function recategorize(a) {
+  // 业绩/荣誉类文章归到 honors
+  if (/业绩|荣誉|动态|获奖|入选|榜单/.test(a.title)) {
+    return { ...a, cat: 'honors', tag: '业绩与荣誉' };
+  }
+  return a;
+}
+
+function renderAllArticles() {
+  const container = document.getElementById('all-articles');
+  const all = [...ARTICLES, ...EXTRA_ARTICLES].map(recategorize);
+  const filtered = currentCat === 'all' ? all : all.filter(a => a.cat === currentCat);
+  container.innerHTML = filtered.map(a => `
+    <div class="article-item" onclick="openArticle(${a.id})">
+      <div class="article-date">${a.date}</div>
+      <div class="article-title">${a.title}</div>
+      <div class="article-tag">${a.tag}</div>
+    </div>
+  `).join('');
+}
+
+function openArticle(id) {
+  const all = [...ARTICLES, ...EXTRA_ARTICLES];
+  const a = all.find(x => x.id === id);
+  if (!a) return;
+  if (a.hasContent === false) {
+    window.open(a.url, '_blank');
+  } else {
+    go('article', id);
+  }
+}
+
+function renderArticleDetail(id) {
+  const a = ARTICLES.find(x => x.id === id);
+  if (!a) return;
+  document.getElementById('detail-title').textContent = a.title;
+  document.getElementById('detail-meta').innerHTML = `${a.date} · ${a.tag} · 作者：${a.authors}`;
+  document.getElementById('detail-content').innerHTML = a.content.map(p => `<p>${p}</p>`).join('');
+  document.getElementById('detail-source').innerHTML = `
+    <strong>阅读全文：</strong>关注公众号「律眼世情」或<a href="${a.source}" target="_blank" style="color: var(--ink); text-decoration: underline;">点击查看原文</a>
+  `;
+}
+
+const AVATAR_COLORS = ['#1B2A4A', '#3D4F5F', '#5C6B7A', '#4A5568', '#2D3748', '#1E3A5F'];
+
+function renderMembers() {
+  const container = document.getElementById('team-members');
+  container.innerHTML = MEMBERS.map((m, i) => `
+    <div class="member-card">
+      <div class="member-header">
+        <div class="member-avatar">${m.avatar ? `<img src="${m.avatar}" alt="${m.name}">` : `<span style="font-size:20px;font-weight:700;color:#fff;display:flex;align-items:center;justify-content:center;width:100%;height:100%;background:#1B2A4A;">${m.name.charAt(0)}</span>`}</div>
+        <div>
+          <h3>${m.name}</h3>
+          <div class="member-name-en">${m.enName}</div>
+          <div class="title">${m.title}</div>
+          <div class="member-email">${m.email}</div>
+        </div>
+      </div>
+      <div class="section-label">教育背景</div>
+      <p>${m.edu}</p>
+      <div class="section-label">业务专长</div>
+      <p>${m.expertise}</p>
+      <div class="section-label">执业资格</div>
+      <p>${m.qualifications}</p>
+      ${m.honors ? `<div class="section-label">荣誉奖项</div><p>${m.honors}</p>` : ''}
+      ${m.social ? `<div class="section-label">社会任职与活动</div><p>${m.social}</p>` : ''}
+      ${m.clients ? `<div class="section-label">主要客户（部分）</div><p>${m.clients}</p>` : ''}
+      <div class="section-label">工作语言</div>
+      <p>${m.languages}</p>
+    </div>
+  `).join('');
+}
+
+function goHomeToPractices() {
+  go('home');
+  setTimeout(() => {
+    const el = document.querySelector('.practice-grid');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 100);
+}
+
+function renderPracticeDetail(id) {
+  const p = PRACTICES.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById('practice-title').textContent = p.title;
+  document.getElementById('practice-desc').textContent = p.desc;
+  document.getElementById('practice-services').innerHTML = p.services.map((s, i) => `
+    <div class="service-item">
+      <div class="service-num">${String(i+1).padStart(2, '0')}</div>
+      <div class="service-name">${s}</div>
+    </div>
+  `).join('');
+}
+
+// 初始化
+renderHomeArticles();
+</script>
+
+</body>
+</html>
